@@ -111,6 +111,13 @@ Aşağıdaki grafikte Ordinal ve Softmax modellerinin validation doğruluğu ve 
 > 1. **Sınıf Doğruluğu (Class Accuracy):** Ordinal model, ham sınıfların tahmin edilmesinde Softmax'e kıyasla **+%3.64 net doğruluk kazancı** sağlamıştır (%82.55 vs %78.91).
 > 2. **Hata Dağılımı:** Softmax modeli evre 0 olan bir hastayı doğrudan evre 3 veya 4 tahmin edebilirken, Ordinal model hatalarını genellikle en yakın sınıfa (örneğin evre 1 ise evre 2) yaparak klinik açıdan çok daha güvenli ve tutarlı bir performans sergilemiştir.
 
+> [!WARNING]
+> **⚠️ Önemli Geliştirme Notu (Doğruluk Farkları ve Test Kodu):**
+> Projede doğrulama (validation) skorlarının oldukça yüksek çıkmasına rağmen (%95.20), test sınıf doğruluğunun daha düşük seviyede (%82.55) kalması iki ana nedene dayanmaktadır:
+> 1. **Metrik Çelişkisi:** Eğitim sırasında loglanan ve %95'e ulaşan doğrulama skoru, 5 boyutlu ikili vektörün her bir elemanı için ayrı ayrı hesaplanan **ikili doğruluktur (binary accuracy)**. Gerçek sınıf doğruluğu (exact class match) hesaplandığında bu oran doğrulama setinde de benzer şekilde düşmektedir.
+> 2. **Test Değerlendirme Logic Hataları:** Test kodunun (özellikle veri yükleme, veri büyütme adımları ve tahminlerin geri çözülmesi) tam olarak kararlı çalışmadığı ve test aşamasında mantıksal hatalar barındırabileceği değerlendirilmektedir. Projenin gelecekteki geliştirme aşamalarında **test değerlendirme mantığının yeniden gözden geçirilmesi ve optimize edilmesi** kritik önem taşımaktadır.
+
+
 ---
 
 ## 🚀 Projeyi Çalıştırma
