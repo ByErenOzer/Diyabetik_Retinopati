@@ -1,0 +1,6 @@
+Metric,ORDINAL,SOFTMAX
+Best Epoch,8,3
+Best Val Acc,0.9520,0.8255
+Test Loss,0.1480,0.5099
+Test Acc,0.9549 (Ordinal),0.7891
+Test Class Acc (from report),0.8255 (Class),0.7891

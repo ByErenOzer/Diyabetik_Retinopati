@@ -1,0 +1,30 @@
+# Python files
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+
+# Large dataset files
+train_images/
+test_images/
+train.csv
+test.csv
+sample_submission.csv
+
+# Large Pytorch checkpoints / models
+*.pth
+*.pt
+v2/ckp/
+v2/best_model/
+v3/ckp/
+v3/best_model/
+v4/ckp/
+v4/best_model/
+v5/ordinal/ckp/
+v5/ordinal/best_model/
+v5/softmax/ckp/
+v5/softmax/best_model/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
